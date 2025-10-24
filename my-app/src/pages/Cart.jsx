@@ -27,7 +27,14 @@ const Cart = () => {
       <div className="cart-items">
         {cart.items.map(item => (
           <div key={item.id} className="cart-item">
-            <img src={item.image} alt={item.name} className="cart-item-image" />
+            <img 
+              src={item.image || item.image_url} 
+              alt={item.name} 
+              className="cart-item-image"
+              onError={(e) => {
+                e.target.src = 'https://via.placeholder.com/80x80?text=No+Image';
+              }}
+            />
             <div className="cart-item-info">
               <h3>{item.name}</h3>
               <p>Цена: {item.price.toLocaleString()} ₽</p>

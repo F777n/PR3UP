@@ -28,7 +28,7 @@ const Dashboard = () => {
           <div className="recent-list">
             {cart.items.slice(0, 3).map(item => (
               <div key={item.id} className="recent-item">
-                <img src={item.image} alt={item.name} />
+                <img src={item.image_url} alt={item.name} />
                 <span>{item.name}</span>
               </div>
             ))}
